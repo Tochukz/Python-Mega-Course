@@ -1,3 +1,5 @@
 Learn Python
 Learn Claude Code
-Become AI Developer
+Learn AI Integration
+Become a staff engineer
+Become a principal engineer
