@@ -1,5 +1,5 @@
-Learn Python
-Learn Claude Code
-Learn AI Integration
-Become a staff engineer
-Become a principal engineer
+Become a Staff Engineer
+Become a Principal Engineer
+Become a CEO
+Learn Advanced Python
+Learn AI Architecture
