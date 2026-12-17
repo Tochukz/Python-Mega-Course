@@ -1,8 +1,12 @@
+import time
 import FreeSimpleGUI as Gui
 import backend
 
+Gui.theme("Dark")
 backend.init_todos()
 
+clock = Gui.Text('', key='clock')
+todos = backend.todos
 label = Gui.Text("Type in a todo")
 input_box = Gui.InputText(tooltip="Enter todo", key="todo")
 add_button = Gui.Button("Add")
@@ -13,14 +17,16 @@ complete_button = Gui.Button("Complete")
 exit_button = Gui.Button("Exit")
 
 window = Gui.Window("My Todo App",
-                    layout=[[label],
+                    layout=[[clock],
+                            [label],
                             [input_box, add_button],
                             [list_box, update_button, complete_button],
                             [exit_button]],
                     font=('Helvetica', 20))
 
 while True:
-    event, values = window.read() # returns a turple(event, values)
+    event, values = window.read(timeout=1000) # returns a turple(event, values)
+    window['clock'].update(value=time.strftime("%b %d, %Y %H:%M:%S"))
     print(event, values)
     match event:
         case "Add":
@@ -28,15 +34,21 @@ while True:
             window['todos'].update(values=backend.todos)
             window['todo'].update(value='')
         case "Update":
-            selected_todo = values['todos'][0]
-            updated_todo = values['todo']
-            backend.update_todo(selected_todo, updated_todo)
-            window['todos'].update(values=backend.todos)
+            try:
+                selected_todo = values['todos'][0]
+                updated_todo = values['todo']
+                backend.update_todo(selected_todo, updated_todo)
+                window['todos'].update(values=backend.todos)
+            except IndexError:
+                Gui.popup("Please select an item first", font=('Helvetica', 20))
         case "Complete":
-            selected_todo = values['todos'][0]
-            backend.delete_todo(selected_todo)
-            window['todos'].update(values=backend.todos)
-            window['todo'].update(value='')
+            try:
+                selected_todo = values['todos'][0]
+                backend.delete_todo(selected_todo)
+                window['todos'].update(values=backend.todos)
+                window['todo'].update(value='')
+            except IndexError:
+                Gui.popup("Please select an item first", font=('Helvetica', 20))
         case "todos":
             selected_todo = values['todos'][0]
             window['todo'].update(value=selected_todo)
