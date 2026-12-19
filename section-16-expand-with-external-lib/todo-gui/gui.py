@@ -6,10 +6,12 @@ Gui.theme("Dark")
 backend.init_todos()
 
 clock = Gui.Text('', key='clock')
-todos = backend.todos
+# todos = backend.todos
 label = Gui.Text("Type in a todo")
 input_box = Gui.InputText(tooltip="Enter todo", key="todo")
 add_button = Gui.Button("Add")
+# add_button = Gui.Button(size=1, image_source="add.png", mouseover_colors="LightBlue2",
+#                         tooltip="Add Todo", key="Add")
 list_box = Gui.Listbox(values=backend.todos, key="todos",
                        enable_events=True, size=(45, 10))
 update_button = Gui.Button("Update")
@@ -39,6 +41,7 @@ while True:
                 updated_todo = values['todo']
                 backend.update_todo(selected_todo, updated_todo)
                 window['todos'].update(values=backend.todos)
+                window['todo'].update(value='')
             except IndexError:
                 Gui.popup("Please select an item first", font=('Helvetica', 20))
         case "Complete":
